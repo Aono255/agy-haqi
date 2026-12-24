@@ -196,6 +196,36 @@ class HaqiPluginTest(unittest.TestCase):
         out4 = self.run_hook(base)
         self.assertEqual(out4, {})
 
+    def test_subagent_wakeup_does_not_reinject_same_user_turn(self) -> None:
+        transcript = Path(self.tmp_dir.name) / "transcript.jsonl"
+        transcript.write_text(
+            json.dumps({"step_index": 0, "type": "USER_INPUT", "content": "老吴，评评这个方案"}) + "\n",
+            encoding="utf-8",
+        )
+        base = {
+            "invocationNum": 0,
+            "lastUserInput": "老吴，评评这个方案",
+            "conversationId": "conv-subagent",
+            "artifactDirectoryPath": str(self.artifact_dir),
+            "transcriptPath": str(transcript),
+        }
+
+        # Initial user turn -> injects once
+        out1 = self.run_hook(base)
+        self.assertIn("[haqi:one-shot", self._msg(out1))
+
+        # Subagent wakeup appends SYSTEM_MESSAGE, NOT USER_INPUT -> must NOT re-inject
+        with transcript.open("a", encoding="utf-8") as handle:
+            handle.write(json.dumps({"step_index": 5, "type": "SYSTEM_MESSAGE", "content": "[Message] critic done"}) + "\n")
+        out2 = self.run_hook(base)
+        self.assertEqual(out2, {})
+
+        # New user turn with new USER_INPUT step_index -> injects again cleanly
+        with transcript.open("a", encoding="utf-8") as handle:
+            handle.write(json.dumps({"step_index": 8, "type": "USER_INPUT", "content": "老吴，再看一个新方案"}) + "\n")
+        out3 = self.run_hook({**base, "lastUserInput": "老吴，再看一个新方案"})
+        self.assertIn("[haqi:one-shot", self._msg(out3))
+
     def test_malformed_stdin_fails_open_and_is_fast(self) -> None:
         t0 = time.monotonic()
         out = self.run_hook("{broken-json")
