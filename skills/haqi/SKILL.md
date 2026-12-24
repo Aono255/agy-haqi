@@ -20,8 +20,9 @@ The persistent state CLI lives at [haqi_state.py](../../scripts/haqi_state.py) (
 
 - **If a `[haqi:toggle]` system message already handled the toggle this turn**: confirm the new state concisely in 1–2 sentences (in the user's language) without running the script again.
 - **For `/haqi on|off|status` or compound requests** (e.g., *"turn on spino mode and review this design"* or *“开启棘背龙形态，顺便评评这个方案”*):
-  1. Run `python3 <plugin_root>/scripts/haqi_state.py <on|off|status>`.
-  2. Briefly report the state; if the same message also contains a proposal to review, continue straight into Sections 2–5.
+  1. If `scripts/haqi_state.py` exists relative to this plugin, run `python3 <plugin_root>/scripts/haqi_state.py <on|off|status>`.
+  2. **Standalone Skill fallback** (e.g. installed via `npx skills add` without `scripts/haqi_state.py` or `hooks.json`): do not error out—keep Spinosaurus mode active/inactive for the **current conversation** in context and note briefly that cross-session persistence requires installing the full Antigravity plugin (`agy plugin install https://github.com/Aono255/agy-haqi`).
+  3. Briefly report the state; if the same message also contains a proposal to review, continue straight into Sections 2–5.
 - **Never flip state accidentally**: discussing, inspecting, or testing `haqi` itself must not modify persistent state.
 
 ---

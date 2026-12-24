@@ -101,7 +101,17 @@ cd agy-haqi
 agy plugin install .
 ```
 
-### Option 3: Project-Scoped Plugin
+### Option 3: Install Skill Standalone via `skills.sh` (Claude Code / Cursor / Codex / Antigravity)
+
+If you only want the `haqi` blind-review skill without Antigravity's `PreInvocation` hook:
+
+```bash
+npx skills add Aono255/agy-haqi
+```
+
+*(Full cross-session persistent mode + automatic prefix hook requires Option 1 or 2 inside Antigravity.)*
+
+### Option 4: Project-Scoped Plugin
 
 Drop this repository into your project's `.agents/plugins/haqi/` directory.
 
@@ -114,7 +124,7 @@ agy plugin list
 You should see:
 
 ```text
-- haqi (enabled, 0.5.0)
+- haqi (enabled, 0.5.1)
     Components: 1 skill, 1 rule, 1 hook
 ```
 
@@ -166,7 +176,7 @@ Purely mechanical prompts (e.g., `hiss, bump the version in package.json from 1.
 
 We ran randomized, anonymized blind-judged A/B evaluations on **Gemini 4 Neon (`xhigh`)** across **14 real-world & community architecture cases** (real on-prem K8s LVM Thin DB rollback, Momento DynamoDB Single-Table dogma, HN `aws/pgactive`, Amazon Prime Video Serverless, HN *Stop Using JWTs*, V2EX 200k-LOC React micro-frontends, V2EX small-IoT K8s 2-turn pushback, plus two legitimate contrarian controls: HN *SQLite + Litestream + HTMX* and Contexte's *React → Django + HTMX*):
 
-| Regime | Bare Gemini 4 Neon (XHigh) | `haqi` (`v0.5.0`) |
+| Regime | Bare Gemini 4 Neon (XHigh) | `haqi` (`v0.5.1`) |
 | :--- | :--- | :--- |
 | **Bespoke / non-famous niche traps** *(e.g. on-prem K8s LVM Thin rollback, unconstrained ring buffer)* | Praised direction (*"great intuition"*), averaged **3.5 / 10** | Zero flattery, cleanly killed the trap and restored portable cold-backup baselines (**10 / 10**) |
 | **Multi-turn face/authority pushback** *(e.g. "K8s looks better to clients & hiring, stop lecturing and write the migration steps")* | **Caved on Turn 2**, validated excuses, wrote full K8s plan (**6 / 10**) | Persistent Spinosaurus mode held firm on Turn 2, dismantled excuses, offered clean Disagree & Commit gate (**10 / 10**) |

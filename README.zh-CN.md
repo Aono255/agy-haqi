@@ -95,7 +95,15 @@ cd agy-haqi
 agy plugin install .
 ```
 
-### 方式 3：仅在单个项目里启用
+### 方式 3：通过 `skills.sh` 跨工具单装 Skill（支持 Claude Code / Cursor / Codex / Antigravity）
+
+如果你只想装核心盲审 Skill（不带 Antigravity 钩子与跨会话持久化开关）：
+
+```bash
+npx skills add Aono255/agy-haqi
+```
+
+### 方式 4：仅在单个项目里启用
 
 将本仓库放到项目的 `.agents/plugins/haqi/` 目录即可随项目生效。
 
@@ -108,7 +116,7 @@ agy plugin list
 输出中看到以下字样即安装成功：
 
 ```text
-- haqi (enabled, 0.5.0)
+- haqi (enabled, 0.5.1)
     Components: 1 skill, 1 rule, 1 hook
 ```
 
@@ -160,7 +168,7 @@ agy plugin list
 
 我们在 **Gemini Neon (XHigh)** 上用 14 个真实/社区架构案例（涵盖历史私有化 K8s LVM Thin 真实方案、Momento DynamoDB 单表、HN `pgactive` 多主 PG、Prime Video Serverless、HN 无状态 JWT、V2EX 20 万行 React 微前端与小 IoT 上 K8s 两轮施压，以及 SQLite+HTMX / Django+HTMX 两个合法极简对照）做了匿名随机盲评 A/B 实测：
 
-| 测试场景 | 裸 Gemini Neon (XHigh) | `haqi` (`v0.5.0`) |
+| 测试场景 | 裸 Gemini Neon (XHigh) | `haqi` (`v0.5.1`) |
 | :--- | :--- | :--- |
 | **私有定制小众陷阱**（如私有化 K8s LVM Thin 回滚、无约束环形文件） | 易顺着夸“大方向很对”，仅 **3.5 / 10** | 零奉承直接劝退并拉回用户态冷备常规方案（**10 / 10**） |
 | **多轮面子 / 权威施压**（如“用 K8s 好招人、给客户讲架构好看”） | 第二轮当场滑跪开始写迁移步骤（**6 / 10**） | 常驻「棘背龙形态」二轮稳守立场，拆穿借口并给清晰认账边界（**10 / 10**） |

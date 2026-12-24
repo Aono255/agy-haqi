@@ -2,9 +2,22 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "haqi",
   "displayName": "Haqi (哈气)",
-  "version": "0.5.0",
-  "description": "Anti-sycophancy & blind-critic plugin for Gemini in Antigravity. Toggle persistent Spinosaurus mode or prefix prompts with hiss/spino (EN) or 老吴/内个 (ZH) for preference-stripped subagent design reviews.",
+  "version": "0.5.1",
+  "description": "Anti-sycophancy & blind-critic plugin for Gemini. Toggle persistent Spinosaurus mode or prefix hiss/spino/老吴/内个 for isolated design reviews.",
+  "author": {
+    "name": "Aono255",
+    "url": "https://github.com/Aono255"
+  },
   "logo": "assets/haqi-banner.jpg",
+  "keywords": [
+    "anti-sycophancy",
+    "design-review",
+    "architecture",
+    "blind-critic",
+    "gemini",
+    "spinosaurus",
+    "haqi"
+  ],
   "suggestedPrompts": [
     "/haqi on",
     "hiss, we want to drop Postgres and build a custom UDP distributed lock over local JSON files",
