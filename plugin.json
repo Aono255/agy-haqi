@@ -1,0 +1,16 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "haqi",
+  "displayName": "哈气 (Haqi)",
+  "version": "0.1.0",
+  "description": "专治 Gemini（哈基米）在主观讨论与方案设计中的过度顺从。支持常驻「棘背龙形态」开关、句首「老吴」/「内个」单次触发，以及去偏匿名盲审子代理。",
+  "logo": "assets/haqi-banner.jpg",
+  "suggestedPrompts": [
+    "开启棘背龙形态",
+    "/haqi status",
+    "老吴，我觉得可以绕过数据库直接用本地自定义二进制文件做分布式锁"
+  ],
+  "homepage": "https://github.com/Aono255/agy-haqi",
+  "repository": "https://github.com/Aono255/agy-haqi",
+  "license": "MIT"
+}
