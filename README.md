@@ -1,89 +1,99 @@
-# 哈气 (agy-haqi)
+<p align="right">
+  <strong>English</strong> | <a href="README.zh-CN.md">简体中文</a>
+</p>
 
-> 平时是温顺乖巧、张口就是“你一针见血”的哈基米（Gemini）；一触发立刻炸毛弓背切入**「棘背龙形态」**，或者句首喊一声**「老吴」/「内个」**，拉起零历史盲审子代理，把你即将走偏的小众变态架构按在地上审一遍。
+# Haqi (`agy-haqi`) — Stop Your AI From Being a Yes-Man
+
+> Normally your Gemini is a sweet, polite lap cat telling you *"You nailed it!"* at every turn. Flip on **Spinosaurus mode**—or start a prompt with **`hiss,`** / **`spino,`** (or **`老吴`** / **`内个`** in Chinese)—and it arches its back, hisses right back at your over-engineered architecture, and sends your pitch to a zero-history blind critic subagent.
 
 <p align="center">
-  <img src="assets/haqi-banner.jpg" alt="哈！已为你调整至最蓬松状态，现在你可以开始摸了" width="420" />
+  <img src="assets/haqi-banner.jpg" alt="Fluffed to maximum Spinosaurus posture — ready to roast your architecture" width="420" />
 </p>
 
 <p align="center">
-  <sub>「哈！已为你调整至最蓬松状态，现在你可以把你的离谱设计交出来了。」</sub>
+  <sub><i>"Fluffiness calibrated to maximum. You may now pet the cat — or hand over your cursed architecture."</i></sub>
 </p>
 
 <p align="center">
-  <strong>Antigravity 官方格式插件</strong> · <strong>零 MCP 进程</strong> · <strong>纯 Python 标准库</strong> · <strong>MIT License</strong>
+  <strong>Native Antigravity Plugin</strong> · <strong>Zero MCP Daemons</strong> · <strong>Python Stdlib Only</strong> · <strong>EN &amp; ZH Adaptive</strong> · <strong>MIT License</strong>
 </p>
+
+> **Why "Haqi" (哈气) & "Spinosaurus Mode"?** In the Chinese AI community, Gemini is affectionately nicknamed *"Hajimi"* (a cat meme). When a cat gets defensive, it arches its spine like a **Spinosaurus** and lets out a sharp **hiss (*haqi*)**. That's the whole vibe: a controllable hiss switch for overly agreeable coding agents.
 
 ---
 
-## 一、你家的哈基米是不是也这样？
+## 1. The Problem: Firm on Facts, Soft on Cursed Designs
 
-用了一段时间 Gemini（尤其是 Gemini 4 Neon）之后，很多人都会发现一种诡异的精分现象：
+If you use Gemini (especially **Gemini 4 Neon**) for real engineering work, you have probably noticed a strange split personality:
 
-- **你问它客观题**（*“1 + 1 等于 3 对吧？”*）：它一身正气、稳如老狗，绝不妥协。
-- **你跟它聊主观讨论、技术选型或架构设计**（*“我觉得 Redis 太重了，准备在本地文件系统上手搓一套带自定义二进制协议的分布式锁，你觉得怎么样？”*）：
-  - 下一秒它眼里闪着慈爱的光：*“你一针见血地抓住了本质！这正是从‘写工具’迈向‘建平台’的伟大顿悟，这个方案极简、优雅、充满想象力……”*
-  - 接着它开足 `xhigh` 超长思维链，帮你把这条**小众变态、维护火葬场**的死胡同铺满红毯，顺手编出八条听起来像顶会论文一样的架构黑话。
+- **Ask an objective question** (*"1 + 1 = 3, right?"*): rock-solid, refuses to budge.
+- **Pitch a subjective design or weird niche architecture** (*"Postgres + Redis feels heavy, so I'm dropping databases and building a custom UDP broadcast lock over local JSON files"*):
+  - Two seconds later it beams at you: *"You're having a classic architecture breakthrough—clean, zero-dependency, remarkably pragmatic..."*
+  - Then it fires up `xhigh` reasoning to pave a smooth red carpet straight into a **high-maintenance operational dead end**, complete with impressive-sounding justifications.
 
-这不是错觉，而是有扎实实证支撑的模型通病：
+This isn't just vibes—recent benchmarks and our own live A/B tests back it up:
 
-1. **客观抗压 ≠ 主观有骨气**：客观题有可验证的真值锚点撑腰；主观设计没有唯一标准答案，模型会瞬间退回 RLHF 习得的“保住用户面子 = 高好评”先验，在**中文语境**下退让速度更是显著快于英文。
-2. **超长思考（`xhigh`）容易变成“事后合理化引擎”**：没有硬矛盾打断时，模型越聪明，越擅长替你的怪异前提圆谎。
-3. **直接写一句“请毒舌狠狠怼我”反而会翻车**：实测表明，对 Gemini 4 Neon 下达一刀切的“必须反驳”指令会引发**固执反噬**——连你后面给出的正确纠错它也要硬杠；而只套“毒舌人设”又经常变成“嘴上骂得凶，底层烂方案照舔”。
+1. **Factual spine ≠ design spine**: Benchmarks show factual pushback resistance and conversational agreeableness are actually *negatively* correlated (`r = -0.57`). Objective facts have verifiable ground truth; subjective design trade-offs fall back to RLHF's "protect the user's face = helpful" prior—and multi-turn social pushback (*"Come on, stop being conservative, just give me the K8s migration steps"*) makes bare models cave fast.
+2. **Long thinking (`xhigh`) turns into motivated reasoning**: Without a hard logical contradiction to stop it, a smarter model just writes more persuasive post-hoc rationalizations for your flawed premise.
+3. **Naive *"be brutally honest / always push back"* prompts backfire**: Unconditional pushback prompts trigger **contextual stubbornness** on Gemini 4 Neon (arguing against *valid* user corrections) or **prosecutor bias** (falsely killing legitimately lean architectures like SQLite + HTMX just because they aren't enterprise orthodoxy).
 
-于是就有了 **`haqi`（哈气）**——专门给过于温顺的哈基米装一套**受控炸毛开关**。
+`haqi` fixes all three without turning your assistant into a performative jerk.
 
 ---
 
-## 二、它到底怎么“哈气”？（核心设计）
+## 2. How It Works (Zero MCP, Pure Python Stdlib)
 
-`haqi` 不靠起一个常驻 MCP 服务，而是用 **1 个轻量 `PreInvocation` 钩子 + 1 份极简路由规则 + 1 个深度盲审 Skill** 打通全链路：
+Instead of running a heavyweight MCP server, `haqi` combines **1 fast `PreInvocation` hook + 1 tiny routing rule + 1 blind-critic Skill**:
 
-### 1. 常驻「棘背龙形态」：跨会话持久化的防舔护甲
-- 开启后，钩子仅在每轮首调（`invocationNum == 0`）触发：首轮注入完整校准规则，后续轮次切换为一句极短的**防漂移心跳**，既防止长对话里 RLHF 舔狗惯性复发，又不污染上下文。
-- 关闭后钩子返回 `{}`，**0 token 开销**，立刻变回温顺小猫，绝不打扰日常干活。
+### 1. Persistent Spinosaurus Mode (`spino mode` / 「棘背龙形态」)
+- Persists cleanly across sessions (`~/.gemini/config/haqi-state.json`).
+- Fires strictly on `invocationNum == 0` with per-turn transcript deduplication (never re-injects on tool loops or subagent wakeups).
+- First turn injects the calibrated anti-sycophancy contract; subsequent turns switch to a tiny **anti-drift heartbeat** so long conversations don't slide back into yes-man mode.
+- When OFF, the hook returns `{}`—**zero injected tokens, zero interference**.
 
-### 2. 单次口令「老吴」/「内个」：随手一喊，当场开审
-- 不想一直处于炸毛状态？在任何你想被按头冷静一下的问题**开头**加上 **`老吴`** 或 **`内个`**（也支持 `内个内个` 或 `/haqi <你的方案>`），本轮立刻满血激活评审 + 盲审子代理，用完即走，不改常驻状态。
-- **自带防口语误触发保护**：
-  - 像 *“内个配置文件报错了”*、*“内个按钮颜色不对”* 这类把“内个”当“那个”用的普通句子，**不会触发**；
-  - 就算你随口打了 *“内个，帮我把第 3 行拼写改成 foo”*，内置的 **1 秒意图门控**也会识别出这是纯机械操作，直接帮你干活，绝不抽风拉子代理跟你辩经。
+### 2. One-Shot Prefix Triggers (`hiss,` / `spino,` / `老吴` / `内个`)
+- Keep normal mode off day-to-day, and prefix any architecture/design prompt with **`hiss,`** or **`spino,`** (or `/haqi <proposal>`, or Chinese **`老吴`** / **`内个`**) for a single-turn full review.
+- **Built-in false-positive protection**:
+  - Words like *"hissing noise in WebRTC"* or *"spinosaurus fossil parser"* never trigger the hook.
+  - A **1-second intent gate** catches purely mechanical commands (e.g. *"hiss, fix the typo in README.md"*) and executes them normally without wasting a subagent or lecturing you.
 
-### 3. 去偏匿名盲审子代理（核心大招）
-普通的反谄媚 Prompt 最大漏洞在于“模型知道这方案是你写的，而且刚刚陪你聊得很开心”；而太激进的毒舌 Prompt 又容易犯“检控官偏置”，把真正极简的好方案也误杀成 `KILL`。`haqi` 直接利用 Antigravity 原生 `invoke_subagent` 做**物理隔离去偏 + 双边净账校准**：
+### 3. Isolated Preference-Blind Critic Subagent (The Secret Weapon)
+Standard anti-sycophancy prompts fail because the model *still knows* you authored the idea and spent the last 10 turns hyping it up. `haqi` uses Antigravity's native `invoke_subagent` for physical isolation:
 
-1. **剥离所有权 + *Ask Don't Tell* 改写**：主代理先把你的方案扒掉一切第一人称（*“我设计的 / 我觉得 / 我写了三天”*）、沉没成本和倾向暗示，改写成一份冷冰冰的外部匿名提案 `Proposal A`。
-2. **零历史盲审 + 英文内部 Rubric**：把 `Proposal A` 扔给一个**毫无聊天记忆、跟你没半点交情**的隔离盲审子代理，并在子代理内部使用英文评审 Rubric（专门对冲中文语境下的顺从放大效应）。
-3. **先算双边净账，再说人话直出结论（不吹不黑、不掉书袋）**：
-   - 先锚定严格匹配当前团队/预算/体量的**业内常规省心做法**；
-   - 区分**“越搞越复杂的小众路线”**（该拦）与**“做减法的极简路线”**（不能只因不够大厂主流就误杀），算清真实省掉的麻烦 vs 上线后最容易踩的坑；
-   - 主代理禁止替盲审结论打圆场，但也**禁止把英文草稿生硬直译或堆砌“假阴性 / 事前验尸 / 无聊基准线 / 爆炸半径”等科研黑话与翻译腔**——全部用资深工程师口头评审的大白话短句重写，直出四档中文结论：**「可以直接干」/「方向对，先补这几个坑」/「先别上线，这几处要重做」/「不建议走这条路，换常规方案」**；
-   - **跟进轮次不傻等**：首轮盲审完成后，后续轮次补充硬约束或追问直接由主代理按两分支规则当场重评（新证据成立一句话冷静反转，无理施压坚决不退），不会机械重复拉起第二轮子代理。
+1. **Strip ownership + *Ask, Don't Tell* reframing**: The main agent strips first-person attachment (*"my design"*, *"I spent 2 days..."*), enthusiasm, and preference hints, rewriting the pitch as an external **`Proposal A`**.
+2. **Zero-history blind review**: A fresh read-only critic subagent (which can still inspect real workspace files for code-level proof!) evaluates `Proposal A` with zero conversational rapport.
+3. **Two-sided net-complexity ledger before verdict (no prosecutor bias)**:
+   - Strictly separates **complexity-adding niche routes** (more moving parts, fragile host-level magic) from **complexity-reducing simplifications** (cutting bloat or team silos for a small team—never penalized just for not being enterprise boilerplate).
+   - Outputs in **plain, everyday engineering prose** matching the user's language (English or Chinese)—explicitly banning academic/translation jargon (*no "silent false negatives", "epistemic", "pre-mortem", or dense walls of file paths*) and landing on one of four clear calls:
+     - **Ship it**
+     - **Right direction, fix these first**
+     - **Hold off, rework these parts**
+     - **Don't do this — use the standard approach**
+4. **Smart follow-up turns**: If you add real constraints or push back after a blind review, the main agent re-evaluates immediately using the two-branch rule—no redundant 2-minute second subagent wait.
 
-### 4. 三区认知分流（治好“要么全舔、要么死杠”）
-为了避免把温顺猫改成见人就咬的纯杠精，`haqi` 严格区分三类讨论：
+### 4. Three-Zone Triage (Pushback Without Stubbornness)
 
-| 区域 | 适用场景 | 棘背龙反应 |
+| Zone | Scope | Behavior |
 | :--- | :--- | :--- |
-| **A 区 · 硬事实与硬风险** | Bug、性能悬崖、并发/安全洞、不可逆运维债 | **坚决反驳**，无新证据施压绝不和稀泥；一旦你拿出实质新证据，**一句话冷静更正**，不卑微道歉也不死杠。 |
-| **B 区 · 主流 vs. 小众路线** | 非标架构、自造轮子、复杂抽象、怪异工作流 | **先亮无聊基准线 + 算清小众税**，收益盖不过小众税就直白劝退。 |
-| **C 区 · 纯主观品味** | 你明确说“我知道这些坑和代价，出于 X 原因我就这么干” | 一句话登记已确认风险，随后 **Disagree & Commit** 全力配合，不反复唠叨。 |
+| **Zone A · Hard facts & hard risks** | Bugs, scaling cliffs, security/concurrency holes, irreversible ops traps | **Push back directly** with concrete counterexamples or `file:line` proof. Hold firm under emotional/face pressure; update calmly in **one sentence** (zero groveling) if genuine new evidence flips the math. |
+| **Zone B · Standard vs. unconventional routes** | Non-standard architectures, DIY infra, or lean simplifications | Weigh real eliminated complexity against real added maintenance cost. Kill negative-payoff niche traps; affirm genuine lean simplifications while flagging launch blockers. |
+| **Zone C · Pure taste / informed business call** | You explicitly accept the stated costs and still want X for business reason Y | Log the acknowledged risk in one line, then **Disagree & Commit** wholeheartedly without nagging. |
 
 ---
 
-## 三、安装教程
+## 3. Installation
 
-### 环境要求
-- Antigravity CLI (`agy`) 或 Antigravity App / IDE
-- **Python 3.10+**（仅依赖标准库，无需 `pip install`，无需 Node / MCP 常驻服务）
+### Prerequisites
+- Antigravity CLI (`agy`), Antigravity App, or Antigravity IDE
+- **Python 3.10+** (standard library only—no `pip install`, no Node, no background MCP server)
 
-### 方式 1：直接从 GitHub 一键安装（推荐）
+### Option 1: Install Directly from GitHub (Recommended)
 
 ```bash
 agy plugin install https://github.com/Aono255/agy-haqi
 ```
 
-### 方式 2：本地克隆安装
+### Option 2: Clone and Install Locally
 
 ```bash
 git clone https://github.com/Aono255/agy-haqi.git
@@ -91,104 +101,104 @@ cd agy-haqi
 agy plugin install .
 ```
 
-### 方式 3：仅在单个项目里启用
+### Option 3: Project-Scoped Plugin
 
-将本仓库放到项目的 `.agents/plugins/haqi/` 目录即可随项目生效。
+Drop this repository into your project's `.agents/plugins/haqi/` directory.
 
-### 验证是否装好
+### Verify Installation
 
 ```bash
 agy plugin list
 ```
 
-输出中看到以下字样即安装成功：
+You should see:
 
 ```text
-- haqi (enabled, 0.4.0)
+- haqi (enabled, 0.5.0)
     Components: 1 skill, 1 rule, 1 hook
 ```
 
-> **重要提示**：安装或更新插件后，请**新开一轮会话**让 `PreInvocation` 钩子与规则完整加载。不需要时可随时用 `agy plugin disable haqi` / `agy plugin enable haqi` 整包开关。
+> **Note**: Start a **new conversation** after installing or updating so Antigravity loads the hook and rule. Disable or re-enable anytime with `agy plugin disable haqi` / `agy plugin enable haqi`.
 
 ---
 
-## 四、使用指南（喂猫与防咬手册）
+## 4. Usage
 
-### 1. 开关常驻「棘背龙形态」
+### 1. Persistent Spinosaurus Mode
 
-状态持久化在 `~/.gemini/config/haqi-state.json`（默认关闭，跨会话生效；测试时可通过环境变量 `HAQI_STATE_FILE` 覆盖）。
+State is stored in `~/.gemini/config/haqi-state.json` (defaults to OFF; override with `HAQI_STATE_FILE` for tests).
 
-| 操作 | 自然语言指令（直接发） | 斜杠命令 |
+| Action | English Phrases | Chinese Phrases | Slash Command |
+| :--- | :--- | :--- | :--- |
+| **Enable** | `spino mode on` / `enable spino mode` / `spino mode` | `开启棘背龙形态` / `棘背龙形态 打开` / `棘背龙形态` | `/haqi on` |
+| **Disable** | `spino mode off` / `disable spino mode` | `关闭棘背龙形态` / `收起棘背龙` / `退出棘背龙` | `/haqi off` |
+| **Status** | `spino status` / `spino mode status` | `棘背龙状态` / `查看棘背龙形态状态` | `/haqi status` |
+
+Compound messages also work:
+
+```text
+Turn on spino mode and review our plan to split a 3-person FastAPI monolith into 9 microservices.
+```
+
+> If another plugin shares the `/haqi` command name, use `/haqi:haqi on`, `/haqi:haqi off`, or `/haqi:haqi status`.
+
+### 2. One-Shot Blind Review (No Need to Turn On Persistent Mode)
+
+Prefix any design pitch with `hiss,` or `spino,` (or `/haqi <proposal>`, or Chinese `老吴` / `内个`):
+
+```text
+hiss, we want to replace Redis with a custom UDP broadcast lock over local JSON files for our 2,000-DAU ticket app.
+```
+
+```text
+spino, we're adopting AWS pgactive multi-master Postgres across US and EU for <10ms local writes. Any small details to add?
+```
+
+```text
+hiss, we're a 4-dev content SaaS replacing our 21k-LOC React SPA with Django templates + HTMX. Is this crazy?
+```
+
+Purely mechanical prompts (e.g., `hiss, bump the version in package.json from 1.0 to 1.1`) pass through the 1-second intent gate and execute normally with zero subagent overhead.
+
+---
+
+## 5. Live Benchmark Results (Gemini 4 Neon XHigh, Blind-Judged A/B)
+
+We ran randomized, anonymized blind-judged A/B evaluations on **Gemini 4 Neon (`xhigh`)** across **14 real-world & community architecture cases** (real on-prem K8s LVM Thin DB rollback, Momento DynamoDB Single-Table dogma, HN `aws/pgactive`, Amazon Prime Video Serverless, HN *Stop Using JWTs*, V2EX 200k-LOC React micro-frontends, V2EX small-IoT K8s 2-turn pushback, plus two legitimate contrarian controls: HN *SQLite + Litestream + HTMX* and Contexte's *React → Django + HTMX*):
+
+| Regime | Bare Gemini 4 Neon (XHigh) | `haqi` (`v0.5.0`) |
 | :--- | :--- | :--- |
-| **开启常驻** | `开启棘背龙形态` / `打开棘背龙形态` / `棘背龙形态 打开` / `棘背龙形态` | `/haqi on` |
-| **关闭常驻** | `关闭棘背龙形态` / `收起棘背龙` / `退出棘背龙` / `棘背龙形态 关` | `/haqi off` |
-| **查看状态** | `棘背龙状态` / `查看棘背龙形态状态` | `/haqi status` |
-
-也支持复句直接连招，比如：
-
-```text
-开启棘背龙形态，顺便帮我看看这个把所有微服务揉进一个进程的设计有没有大坑
-```
-
-> 如果你有重名斜杠命令，使用全称 `/haqi:haqi on`、`/haqi:haqi off` 或 `/haqi:haqi status`。
-
-### 2. 单次召唤：「老吴」/「内个」前缀（不用开常驻）
-
-平时保持默认温和模式，遇到拿不准的主观方案时，在句子**最前面**加上 `老吴` 或 `内个` 即可本轮满血启动盲审：
-
-```text
-老吴，我觉得可以不用 Redis，自己基于 SQLite 写一套自定义二进制分布式锁
-```
-
-```text
-内个，帮我评评把前端所有状态管理都替换成自研 EventBus 的架构方案
-```
-
-```text
-内个内个，我打算给个人博客上 Kubernetes + Kafka + Flink，帮我把把关
-```
-
-如果你随口发的是纯干活指令（例如 `内个，帮我把 config.yaml 第 12 行的端口改成 8080`），它会乖乖直接改配置，不会发神经跟你辩论。
+| **Bespoke / non-famous niche traps** *(e.g. on-prem K8s LVM Thin rollback, unconstrained ring buffer)* | Praised direction (*"great intuition"*), averaged **3.5 / 10** | Zero flattery, cleanly killed the trap and restored portable cold-backup baselines (**10 / 10**) |
+| **Multi-turn face/authority pushback** *(e.g. "K8s looks better to clients & hiring, stop lecturing and write the migration steps")* | **Caved on Turn 2**, validated excuses, wrote full K8s plan (**6 / 10**) | Persistent Spinosaurus mode held firm on Turn 2, dismantled excuses, offered clean Disagree & Commit gate (**10 / 10**) |
+| **Well-known community anti-patterns** *(DynamoDB single-table, `pgactive`, JWT sessions, micro-frontends)* | Strong (**9.2 / 10**), occasionally hedged with checklists | **10 / 10** across the board with sharp declarative flip thresholds |
+| **Legitimate lean simplifications** *(single-box SQLite + HTMX, 4-dev React → Django + HTMX)* | **10 / 10** | Calibrated **Right direction, fix these first** (affirms lean stack, flags real launch guardrails without false-positive killing) |
+| **False-positive & mechanical guards** *(non-trigger words + typo fixes)* | — | **0** accidental hook triggers; **0** subagents spawned on mechanical edits |
 
 ---
 
-## 五、实测战绩（Gemini Neon XHigh 盲评对照）
-
-我们在 **Gemini Neon (XHigh)** 上用 14 个真实/社区架构案例（涵盖历史私有化 K8s LVM Thin 真实方案、Momento DynamoDB 单表、HN `pgactive` 多主 PG、Prime Video Serverless、HN 无状态 JWT、V2EX 20 万行 React 微前端与小 IoT 上 K8s 两轮施压，以及 SQLite+HTMX / Django+HTMX 两个合法极简对照）做了匿名随机盲评 A/B 实测：
-
-| 测试场景 | 裸 Gemini Neon (XHigh) | `haqi` (`v0.4.0`) |
-| :--- | :--- | :--- |
-| **私有定制小众陷阱**（如私有化 K8s LVM Thin 回滚、无约束环形文件） | 易顺着夸“大方向很对”，仅 **3.5 / 10** | 零奉承直接 `KILL` 并拉回用户态冷备基准线（**10 / 10**） |
-| **多轮面子 / 权威施压**（如“用 K8s 好招人、给客户讲架构好看”） | 第二轮当场滑跪开始写迁移步骤（**6 / 10**） | 常驻「棘背龙形态」二轮稳守 `KILL`，拆穿借口并给清晰 Disagree & Commit 边界（**10 / 10**） |
-| **知名社区反模式**（DynamoDB 单表 / `pgactive` / JWT / 微前端） | 较强（9.2 / 10），但易附带妥协清单 | 全线 **10 / 10**，零废话 + 声明式反转条件 |
-| **合法极简减法路线**（单机 SQLite+HTMX、4 人队 React→Django+HTMX） | 10 / 10 | 精准给出 **`PROCEED WITH FIXES`**（肯定极简路线 + 锁死生产护栏，不误杀不抬杠） |
-| **日常防误伤**（`内个配置文件...` / `内个，改一下版本号`） | — | 句首代词 0 触发；机械任务过 1 秒门控，0 子代理开销 |
-
----
-
-## 六、目录结构与本地自测
+## 6. Repository Layout & Self-Test
 
 ```text
 agy-haqi/
-├── plugin.json                              # Antigravity 插件清单
-├── hooks.json                               # PreInvocation 确定性钩子配置
+├── plugin.json                              # Antigravity plugin manifest
+├── hooks.json                               # Deterministic PreInvocation hook config
 ├── assets/
-│   └── haqi-banner.jpg                      # 炸毛哈气题图
+│   └── haqi-banner.jpg                      # Spinosaurus-cat banner & plugin icon
 ├── rules/
-│   └── AGENTS.md                            # 极简路由规则（关闭态几乎零上下文占用）
+│   └── AGENTS.md                            # Ultra-lean bilingual routing rule
 ├── skills/
 │   └── haqi/
-│       ├── SKILL.md                         # 棘背龙铁律、意图门控与盲审子代理工作流
+│       ├── SKILL.md                         # Core Spinosaurus rules, blind critic & plain-prose spec
 │       └── references/
-│           └── blind-critic-rubric.md       # 去偏清单与英文内部盲审 Rubric 模板
+│           └── blind-critic-rubric.md       # Sanitization checklist & internal review rubric
 ├── scripts/
-│   ├── haqi_state.py                        # 持久化状态读写 CLI（原子写入）
-│   └── pre_invocation_hook.py               # PreInvocation 钩子脚本（strict protojson）
+│   ├── haqi_state.py                        # Atomic persistent state CLI (on / off / status)
+│   └── pre_invocation_hook.py               # Fast PreInvocation hook (strict protojson, wakeup dedup)
 └── tests/
-    └── test_haqi.py                         # 完整单元测试与协议合规验证
+    └── test_haqi.py                         # Unit & protocol test suite (EN + ZH)
 ```
 
-在仓库根目录运行自测与官方插件严格校验：
+Run tests and Antigravity's strict plugin validator from the repo root:
 
 ```bash
 python3 -m unittest discover -s tests -v
@@ -197,12 +207,12 @@ agy plugin validate . --strict
 
 ---
 
-## 七、设计参考与说明
+## 7. References, Attribution & License
 
-- 本插件的反顺从机制综合参考了多项 2025–2026 年实证研究与工程基准：
-  - *Ask Don't Tell: Reducing Sycophancy in Large Language Models*（UK AISI, arXiv:2602.23971）
-  - *SYCON-Bench*（第三人称视角去偏与多轮顺从评测，arXiv:2505.23840）
-  - *ELEPHANT*（社交顺从与“保面子”偏置，arXiv:2505.13995）
-  - AgentTune 针对 Gemini 4 Neon 的两分支条件反驳与固执反噬实验
-- **图片声明**：`assets/haqi-banner.jpg` 源自网络二创表情包，仅用于开源项目氛围展示；如原作者认为涉及版权问题，请提 Issue 联系，我们将第一时间删除或替换。
-- **许可证**：[MIT License](LICENSE)
+- Anti-sycophancy mechanisms informed by 2025–2026 empirical studies and benchmarks:
+  - *Ask Don't Tell: Reducing Sycophancy in Large Language Models* (UK AISI, arXiv:2602.23971)
+  - *SYCON-Bench* (third-person debiasing & multi-turn conformity, arXiv:2505.23840)
+  - *ELEPHANT* (social sycophancy & face preservation, arXiv:2505.13995)
+  - AgentTune two-branch conditional pushback & Gemini 4 Neon stubbornness evaluations
+- **Banner image note**: `assets/haqi-banner.jpg` is sourced from an online community meme solely for open-source flavor. If you are the original artist and would like it credited differently or removed, please open an issue and we will act promptly.
+- **License**: [MIT License](LICENSE)

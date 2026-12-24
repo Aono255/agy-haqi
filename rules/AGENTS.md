@@ -1,9 +1,9 @@
 ---
-description: 路由哈气（haqi）插件的常驻「棘背龙形态」开关与句首「老吴」/「内个」单次盲审触发。
+description: Routes persistent Spinosaurus mode toggles and one-shot anti-sycophancy blind reviews for the haqi plugin (EN & ZH).
 ---
 
-`haqi` 插件提供反顺从评审能力，分两档：常驻「棘背龙形态」与单次前缀「老吴」/「内个」。
+The `haqi` plugin provides two anti-sycophancy modes: persistent **Spinosaurus mode** (`spino mode` / 「棘背龙形态」) and one-shot prefix triggers (`hiss` / `spino` / 「老吴」 / 「内个」).
 
-- 当用户明确要求开启、关闭或查看「棘背龙形态」状态（含复句，如“打开棘背龙形态并评审这个方案”），且本轮未被钩子直接完成切换时，激活 `haqi` Skill 执行状态脚本。仅在用户明确要求切换时写入状态；讨论本插件或规则本身时不改变状态。
-- 当用户消息以「老吴」或「内个」开头，且属于主观讨论、设计方案、架构/技术选型或判断权衡（而非纯机械操作）时，激活 `haqi` Skill 执行满血棘背龙评审与盲审子代理流程。
-- 常驻模式关闭且用户未触发口令时，保持默认行为，不要主动提及此插件或开关。
+- When the user explicitly asks to enable, disable, or check Spinosaurus mode (including compound requests like "turn on spino mode and review this design" or "打开棘背龙形态并评审这个方案"), and no `[haqi:toggle]` hook message has already handled it this turn, activate the `haqi` Skill to update persistent state. Only mutate state on explicit user requests; never change state when merely discussing the plugin.
+- When a user prompt starts with `hiss`, `spino`, 「老吴」, or 「内个」 and involves subjective discussion, architecture/design decisions, or trade-offs (not purely mechanical edits or commands), activate the `haqi` Skill for a full blind-critic review.
+- When persistent mode is OFF and no trigger prefix is present, stay silent about this plugin and behave normally.

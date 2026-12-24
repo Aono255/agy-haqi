@@ -226,6 +226,72 @@ class HaqiPluginTest(unittest.TestCase):
         out3 = self.run_hook({**base, "lastUserInput": "老吴，再看一个新方案"})
         self.assertIn("[haqi:one-shot", self._msg(out3))
 
+    def test_english_toggles_prefixes_and_language_routing(self) -> None:
+        # English standalone toggles
+        for phrase in ["spino mode on", "Spinosaurus mode on", "enable spino mode", "turn on haqi mode", "spino mode"]:
+            self.run_state_cli("off")
+            out = self.run_hook({"invocationNum": 0, "lastUserInput": phrase})
+            msg = self._msg(out)
+            self.assertIn("[haqi:toggle]", msg, f"Failed EN ON toggle: {phrase}")
+            self.assertIn("switched ON", msg)
+            self.assertTrue(self.run_state_cli("status")["persistent"])
+
+        for phrase in ["spino mode off", "disable spino mode", "turn off spinosaurus mode", "haqi off"]:
+            self.run_state_cli("on")
+            out = self.run_hook({"invocationNum": 0, "lastUserInput": phrase})
+            msg = self._msg(out)
+            self.assertIn("[haqi:toggle]", msg, f"Failed EN OFF toggle: {phrase}")
+            self.assertIn("switched OFF", msg)
+            self.assertFalse(self.run_state_cli("status")["persistent"])
+
+        out = self.run_hook({"invocationNum": 0, "lastUserInput": "spino status"})
+        self.assertIn("OFF (inactive)", self._msg(out))
+
+        # English non-toggle discussions must not flip state
+        for non_toggle in [
+            "Don't enable spino mode right now",
+            "How does spino mode work?",
+            "turn on spino mode and review this Postgres migration",
+        ]:
+            self.run_state_cli("off")
+            out = self.run_hook({"invocationNum": 0, "lastUserInput": non_toggle})
+            self.assertEqual(out, {}, f"Unexpected EN toggle on: {non_toggle}")
+            self.assertFalse(self.run_state_cli("status")["persistent"])
+
+        # English one-shot prefix triggers + false-positive guards
+        for text in [
+            "hiss, should we replace Redis with SQLite files?",
+            "Hiss: review our microservices split",
+            "spino, is DynamoDB single-table right for 10GB data?",
+            "/haqi evaluate this auth design",
+        ]:
+            out = self.run_hook({"invocationNum": 0, "lastUserInput": text})
+            msg = self._msg(out)
+            self.assertIn("[haqi:one-shot", msg, f"Missed EN prefix: {text}")
+            self.assertIn("plain English", msg)
+
+        for neg in [
+            "hissing noise in the WebRTC audio pipeline",
+            "spinosaurus fossil dataset parser",
+            "Fix the typo in README.md",
+        ]:
+            out = self.run_hook({"invocationNum": 0, "lastUserInput": neg})
+            self.assertEqual(out, {}, f"False positive on EN text: {neg}")
+
+        # English persistent mode lifecycle uses English notices
+        self.run_state_cli("on")
+        base_en = {
+            "invocationNum": 0,
+            "lastUserInput": "Should we use multi-master Postgres across US and EU?",
+            "conversationId": "conv-en-persist",
+            "artifactDirectoryPath": str(self.artifact_dir),
+        }
+        self.assertIn("[haqi:spino mode ON]", self._msg(self.run_hook(base_en)))
+        self.assertIn("[haqi:spino mode active]", self._msg(self.run_hook(base_en)))
+        self.run_state_cli("off")
+        self.assertIn("[haqi:spino mode OFF]", self._msg(self.run_hook(base_en)))
+        self.assertEqual(self.run_hook(base_en), {})
+
     def test_malformed_stdin_fails_open_and_is_fast(self) -> None:
         t0 = time.monotonic()
         out = self.run_hook("{broken-json")
